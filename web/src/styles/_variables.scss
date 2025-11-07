@@ -29,6 +29,23 @@ $color-border-light: rgba(0, 0, 0, 0.05);
 // 渐变
 $gradient-primary: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
 $gradient-hero: linear-gradient(180deg, #F5F5F7 0%, #FFFFFF 100%);
+$gradient-card: linear-gradient(135deg, rgba(0, 122, 255, 0.1) 0%, rgba(88, 86, 214, 0.1) 100%);
+$gradient-card-hover: linear-gradient(135deg, rgba(0, 122, 255, 0.15) 0%, rgba(88, 86, 214, 0.15) 100%);
+$gradient-icon: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+$gradient-button: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+$gradient-button-hover: linear-gradient(135deg, #0051D5 0%, #4A48C4 100%);
+
+// 统一的section背景色
+$section-bg-primary: $color-bg-secondary;      // 主section背景
+$section-bg-alternate: $color-bg-primary;        // 交替section背景（白色）
+$section-bg-hero: $gradient-primary;             // Hero section背景（渐变）
+
+// 玻璃态效果背景色
+$glass-bg-light: rgba(255, 255, 255, 0.7);      // 浅色玻璃态
+$glass-bg-medium: rgba(255, 255, 255, 0.5);     // 中等玻璃态
+$glass-bg-dark: rgba(255, 255, 255, 0.3);       // 深色玻璃态
+$glass-border: rgba(255, 255, 255, 0.18);       // 玻璃态边框
+$glass-border-light: rgba(255, 255, 255, 0.1);  // 浅色玻璃态边框
 
 // ============================================
 // 字体系统
@@ -101,6 +118,21 @@ $shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 // 卡片阴影
 $shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
 $shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+// 高级多层阴影（用于premium卡片）
+$shadow-premium: 
+  0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  0 10px 20px -5px rgba(0, 0, 0, 0.15),
+  0 20px 40px -10px rgba(0, 0, 0, 0.1);
+$shadow-premium-hover: 
+  0 8px 12px -2px rgba(0, 0, 0, 0.15),
+  0 20px 30px -5px rgba(0, 0, 0, 0.2),
+  0 30px 60px -10px rgba(0, 0, 0, 0.15);
+
+// 玻璃态阴影
+$shadow-glass: 
+  0 8px 32px 0 rgba(0, 0, 0, 0.1),
+  inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
 
 // ============================================
 // 过渡动画

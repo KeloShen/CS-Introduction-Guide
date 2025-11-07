@@ -52,7 +52,7 @@
     </v-container>
 
     <!-- Courses Section -->
-    <section id="courses" class="py-16 bg-white">
+    <section id="courses" class="section-courses">
       <v-container>
         <h2 class="text-h3 text-md-h2 text-center font-weight-bold mb-8">
           学习课程
@@ -72,14 +72,14 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-16 bg-grey-lighten-5">
+    <section id="about" class="section-about">
       <v-container>
         <h2 class="text-h3 text-md-h2 text-center font-weight-bold mb-8">
           关于本指南
         </h2>
         <v-row>
           <v-col cols="12" md="8">
-            <v-card variant="flat" class="bg-transparent">
+            <v-sheet class="about-card" rounded="xl">
               <v-card-title class="text-h5 mb-4">适用人群</v-card-title>
               <v-list>
                 <v-list-item
@@ -93,21 +93,21 @@
                   <v-list-item-title>{{ item }}</v-list-item-title>
                 </v-list-item>
               </v-list>
-            </v-card>
+            </v-sheet>
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="pa-4" variant="outlined">
+            <v-sheet class="quote-card" rounded="xl">
               <blockquote class="text-h6 font-italic text-medium-emphasis">
                 To live, to err, to fall, to triumph, to recreate life out of life
               </blockquote>
-            </v-card>
+            </v-sheet>
           </v-col>
         </v-row>
       </v-container>
     </section>
 
     <!-- Author Section -->
-    <section id="author" class="py-16 bg-white">
+    <section id="author" class="section-author">
       <v-container>
         <h2 class="text-h3 text-md-h2 text-center font-weight-bold mb-8">
           关于作者
@@ -220,9 +220,42 @@ const getCourseContent = (courseId: number) => {
 
 <style scoped lang="scss">
 @import '@/styles/variables';
+@import '@/styles/mixins';
 
 .hero-section {
-  background: $gradient-primary;
+  background: $section-bg-hero;
   padding-top: 64px;
+}
+
+// 统一的section背景
+.section-courses,
+.section-about,
+.section-author {
+  padding: $spacing-4xl 0;
+  background: $section-bg-primary;
+}
+
+.section-about {
+  background: $section-bg-alternate;
+}
+
+.about-card {
+  @include premium-card;
+  padding: $spacing-xl;
+  background: $color-bg-primary;
+}
+
+.quote-card {
+  @include premium-card;
+  padding: $spacing-xl;
+  background: $color-bg-primary;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  
+  blockquote {
+    margin: 0;
+    line-height: $line-height-relaxed;
+  }
 }
 </style>

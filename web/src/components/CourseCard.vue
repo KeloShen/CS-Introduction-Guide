@@ -1,50 +1,47 @@
 <template>
-  <v-card
+  <v-sheet
     class="course-card"
-    :elevation="hover ? 8 : 2"
     :class="{ 'course-card-hover': hover }"
     @mouseenter="hover = true"
     @mouseleave="hover = false"
   >
-    <v-card-text>
-      <div class="d-flex align-center mb-4">
-        <v-avatar
-          :color="course.id <= 3 ? 'primary' : 'secondary'"
-          size="60"
-          class="mr-4"
-        >
-          <v-icon :icon="course.icon" size="32" color="white"></v-icon>
-        </v-avatar>
-        <v-card-title class="text-h6 pa-0">{{ course.title }}</v-card-title>
+    <div class="course-card__content">
+      <div class="course-card__header">
+        <div class="course-card__icon-wrapper">
+          <div class="course-card__icon-bg"></div>
+          <v-icon :icon="course.icon" size="32" color="white" class="course-card__icon"></v-icon>
+        </div>
+        <h3 class="course-card__title">{{ course.title }}</h3>
       </div>
 
-      <p class="text-body-1 text-medium-emphasis mb-4">
+      <p class="course-card__description">
         {{ course.description }}
       </p>
 
-      <div v-if="courseContent" class="mb-4">
-        <h4 class="text-subtitle-1 font-weight-bold mb-2">{{ contentTitle }}</h4>
-        <ul v-if="contentList.length > 0" class="pl-4" style="list-style: none;">
-          <li v-for="(item, index) in contentList" :key="index" class="mb-1" style="position: relative; padding-left: 1.5rem;">
-            <span style="position: absolute; left: 0; color: #48bb78; font-weight: bold;">✓</span>
-            {{ item }}
+      <div v-if="courseContent" class="course-card__details">
+        <h4 class="course-card__details-title">{{ contentTitle }}</h4>
+        <ul v-if="contentList.length > 0" class="course-card__list">
+          <li v-for="(item, index) in contentList" :key="index" class="course-card__list-item">
+            <v-icon icon="mdi-check-circle" size="20" color="accent" class="course-card__check-icon"></v-icon>
+            <span>{{ item }}</span>
           </li>
         </ul>
-        <p v-else class="text-body-2">{{ contentText }}</p>
+        <p v-else class="course-card__text">{{ contentText }}</p>
       </div>
-    </v-card-text>
+    </div>
 
-    <v-card-actions>
+    <div class="course-card__actions">
       <v-btn
         :to="`/lesson/${course.id}`"
-        color="primary"
+        class="course-card__button"
         variant="flat"
         block
       >
         查看详情
+        <v-icon icon="mdi-arrow-right" size="20" class="ml-2"></v-icon>
       </v-btn>
-    </v-card-actions>
-  </v-card>
+    </div>
+  </v-sheet>
 </template>
 
 <script setup lang="ts">
@@ -71,19 +68,146 @@ const contentText = computed(() => props.courseContent?.text || '')
 
 <style scoped lang="scss">
 @import '@/styles/variables';
+@import '@/styles/mixins';
 
 .course-card {
+  @include premium-card;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  transition: all $transition-base;
-  border: 1px solid $color-border;
+  min-height: 400px;
+  padding: 0;
+  overflow: hidden;
+  
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-xl;
+    padding-bottom: $spacing-lg;
+  }
+  
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+  }
+  
+  &__icon-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  &__icon-bg {
+    position: absolute;
+    inset: 0;
+    background: $gradient-icon;
+    border-radius: $radius-xl;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    transition: all $transition-base;
+  }
+  
+  &__icon {
+    position: relative;
+    z-index: 1;
+  }
+  
+  &__title {
+    flex: 1;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    line-height: $line-height-tight;
+    margin: 0;
+    word-break: break-word;
+  }
+  
+  &__description {
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    margin: 0 0 $spacing-lg 0;
+    flex: 1;
+  }
+  
+  &__details {
+    margin-top: auto;
+  }
+  
+  &__details-title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin: 0 0 $spacing-sm 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  &__list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-xs;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__check-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  &__text {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    margin: 0;
+  }
+  
+  &__actions {
+    padding: $spacing-lg $spacing-xl;
+    padding-top: $spacing-md;
+    border-top: 1px solid $color-border-light;
+    margin-top: auto;
+  }
+  
+  &__button {
+    @include premium-button;
+    height: 48px;
+    font-size: $font-size-base;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  
+  &-hover {
+    .course-card__icon-bg {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+    }
+  }
 }
 
-.course-card-hover {
-  transform: translateY(-8px);
-}
-
-.course-card :deep(.v-card-title) {
-  word-break: break-word;
+// 响应式调整
+@include respond-to(md) {
+  .course-card {
+    min-height: 420px;
+  }
 }
 </style>
-

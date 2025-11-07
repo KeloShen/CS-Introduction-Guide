@@ -1,9 +1,9 @@
 <template>
   <v-app-bar
-    :elevation="scrollY > 100 ? 4 : 0"
-    :color="scrollY > 100 ? 'rgba(102, 126, 234, 0.95)' : 'transparent'"
+    :elevation="scrollY > 100 ? 0 : 0"
+    :class="{ 'navbar-scrolled': scrollY > 100 }"
     fixed
-    style="transition: all 0.3s ease"
+    class="navbar"
   >
     <v-container class="d-flex align-center">
       <v-app-bar-title class="d-flex align-center">
@@ -79,8 +79,24 @@ onUnmounted(() => {
 
 <style scoped lang="scss">
 @import '@/styles/variables';
+@import '@/styles/mixins';
 
-.v-app-bar {
+.navbar {
+  background: transparent !important;
+  transition: all $transition-base;
+  
+  &.navbar-scrolled {
+    @include glass-effect(0.85, 20px);
+    box-shadow: $shadow-glass;
+  }
+  
+  :deep(.v-toolbar__content) {
+    background: transparent;
+  }
+}
+
+// 未滚动时的渐变背景
+.navbar:not(.navbar-scrolled) {
   background: $gradient-primary !important;
 }
 </style>
