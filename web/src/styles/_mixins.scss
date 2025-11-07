@@ -1,0 +1,257 @@
+@import './variables';
+
+// ============================================
+// 响应式断点 Mixins
+// ============================================
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  }
+  @if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  }
+  @if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  }
+  @if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+  @if $breakpoint == 2xl {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}
+
+// ============================================
+// 文本处理
+// ============================================
+
+// 文本截断
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本截断
+@mixin text-ellipsis-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ============================================
+// 视觉效果
+// ============================================
+
+// 毛玻璃效果（Apple 风格）- 支持不同透明度级别
+@mixin glass-effect($opacity: 0.7, $blur: 20px) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur) saturate(180%);
+  -webkit-backdrop-filter: blur($blur) saturate(180%);
+  border: 1px solid $glass-border;
+  
+  @supports not (backdrop-filter: blur(1px)) {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+// 深色玻璃态效果
+@mixin glass-effect-dark($opacity: 0.3) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid $glass-border-light;
+}
+
+// 卡片样式
+@mixin card-style {
+  background: $color-bg-primary;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+  
+  &:hover {
+    box-shadow: $shadow-card-hover;
+    transform: translateY(-2px);
+  }
+}
+
+// Premium卡片样式（多层阴影 + 渐变装饰）
+@mixin premium-card {
+  position: relative;
+  background: $color-bg-primary;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-premium;
+  transition: all $transition-base;
+  overflow: hidden;
+  
+  // 渐变装饰层
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: $gradient-icon;
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+  
+  // 背景渐变层
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: $gradient-card;
+    opacity: 0;
+    transition: opacity $transition-base;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  &:hover {
+    box-shadow: $shadow-premium-hover;
+    transform: translateY(-4px);
+    
+    &::before {
+      opacity: 1;
+    }
+    
+    &::after {
+      opacity: 1;
+    }
+  }
+  
+  // 确保内容在装饰层之上
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// 按钮基础样式
+@mixin button-base {
+  border-radius: $radius-lg;
+  font-weight: $font-weight-medium;
+  transition: all $transition-base;
+  padding: $spacing-sm $spacing-lg;
+}
+
+// ============================================
+// 布局
+// ============================================
+
+// 平滑滚动
+@mixin smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Flex 居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ============================================
+// 动画
+// ============================================
+
+// 淡入动画
+@mixin fade-in($duration: $transition-base) {
+  animation: fadeIn $duration;
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+// 上浮动画
+@mixin slide-up($duration: $transition-base) {
+  animation: slideUp $duration;
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// 渐变覆盖层（用于装饰性渐变背景）
+@mixin gradient-overlay($gradient: $gradient-card, $opacity: 0.1) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $gradient;
+    opacity: $opacity;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// 新拟态效果（Neumorphism）- 可选
+@mixin neumorphism($bg: $color-bg-secondary) {
+  background: $bg;
+  border-radius: $radius-xl;
+  box-shadow: 
+    8px 8px 16px rgba(0, 0, 0, 0.1),
+    -8px -8px 16px rgba(255, 255, 255, 0.8);
+  
+  &:hover {
+    box-shadow: 
+      12px 12px 24px rgba(0, 0, 0, 0.15),
+      -12px -12px 24px rgba(255, 255, 255, 0.9);
+  }
+}
+
+// 高级按钮样式（渐变 + 阴影）
+@mixin premium-button {
+  background: $gradient-button;
+  border: none;
+  border-radius: $radius-lg;
+  color: white;
+  font-weight: $font-weight-semibold;
+  box-shadow: $shadow-md;
+  transition: all $transition-base;
+  
+  &:hover {
+    background: $gradient-button-hover;
+    box-shadow: $shadow-lg;
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: $shadow-sm;
+  }
+}
+
