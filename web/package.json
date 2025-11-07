@@ -1,0 +1,24 @@
+{
+  "name": "cs-introduction-guide",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0",
+    "vuetify": "^3.5.10",
+    "@mdi/font": "^7.4.47",
+    "marked": "^11.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "typescript": "^5.4.5",
+    "vue-tsc": "^2.0.6",
+    "vite": "^5.2.0"
+  }
+}
+
