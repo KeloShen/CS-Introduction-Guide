@@ -69,11 +69,13 @@ const contentList = computed(() => props.courseContent?.list || [])
 const contentText = computed(() => props.courseContent?.text || '')
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+@import '@/styles/variables';
+
 .course-card {
   height: 100%;
-  transition: all 0.3s ease;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition: all $transition-base;
+  border: 1px solid $color-border;
 }
 
 .course-card-hover {

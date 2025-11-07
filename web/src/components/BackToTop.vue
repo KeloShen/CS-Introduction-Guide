@@ -6,7 +6,7 @@
     color="primary"
     icon="mdi-arrow-up"
     @click="scrollToTop"
-    style="z-index: 1000"
+    :style="{ zIndex: 1000 }"
   ></v-fab>
 </template>
 

@@ -1,0 +1,46 @@
+@import './variables';
+@import './mixins';
+
+// ============================================
+// 全局样式
+// ============================================
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background-color: $color-bg-secondary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @include smooth-scroll;
+}
+
+// ============================================
+// 工具类
+// ============================================
+
+// 文本颜色
+.text-primary { color: $color-text-primary; }
+.text-secondary { color: $color-text-secondary; }
+.text-tertiary { color: $color-text-tertiary; }
+
+// 背景颜色
+.bg-primary { background-color: $color-bg-primary; }
+.bg-secondary { background-color: $color-bg-secondary; }
+.bg-tertiary { background-color: $color-bg-tertiary; }
+
+// 文本截断
+.text-ellipsis {
+  @include text-ellipsis;
+}
+
+// 卡片样式
+.card-style {
+  @include card-style;
+}
+

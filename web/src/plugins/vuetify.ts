@@ -4,6 +4,7 @@ import * as directives from 'vuetify/directives'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import '@mdi/font/css/materialdesignicons.css'
 import 'vuetify/styles'
+import { colors } from '@/styles/colors'
 
 export default createVuetify({
   components,
@@ -20,9 +21,12 @@ export default createVuetify({
     themes: {
       light: {
         colors: {
-          primary: '#667eea',
-          secondary: '#764ba2',
-          accent: '#48bb78',
+          primary: colors.primary,
+          secondary: colors.secondary,
+          accent: colors.accent,
+          background: colors.bgSecondary,
+          surface: colors.bgPrimary,
+          'on-surface': colors.textPrimary,
         },
       },
     },

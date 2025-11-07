@@ -77,9 +77,11 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+@import '@/styles/variables';
+
 .v-app-bar {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  background: $gradient-primary !important;
 }
 </style>
 

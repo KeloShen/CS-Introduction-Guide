@@ -1,0 +1,127 @@
+@import './variables';
+
+// ============================================
+// 响应式断点 Mixins
+// ============================================
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  }
+  @if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  }
+  @if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  }
+  @if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+  @if $breakpoint == 2xl {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}
+
+// ============================================
+// 文本处理
+// ============================================
+
+// 文本截断
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本截断
+@mixin text-ellipsis-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ============================================
+// 视觉效果
+// ============================================
+
+// 毛玻璃效果（Apple 风格）
+@mixin glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+// 卡片样式
+@mixin card-style {
+  background: $color-bg-primary;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+  
+  &:hover {
+    box-shadow: $shadow-card-hover;
+    transform: translateY(-2px);
+  }
+}
+
+// 按钮基础样式
+@mixin button-base {
+  border-radius: $radius-lg;
+  font-weight: $font-weight-medium;
+  transition: all $transition-base;
+  padding: $spacing-sm $spacing-lg;
+}
+
+// ============================================
+// 布局
+// ============================================
+
+// 平滑滚动
+@mixin smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Flex 居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ============================================
+// 动画
+// ============================================
+
+// 淡入动画
+@mixin fade-in($duration: $transition-base) {
+  animation: fadeIn $duration;
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+// 上浮动画
+@mixin slide-up($duration: $transition-base) {
+  animation: slideUp $duration;
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+

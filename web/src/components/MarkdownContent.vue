@@ -30,66 +30,68 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+@import '@/styles/variables';
+
 .markdown-content {
-  line-height: 1.7;
-  color: #4a5568;
+  line-height: $line-height-relaxed;
+  color: $color-text-secondary;
 }
 
 .markdown-content :deep(h1) {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  color: #2d3748;
-  border-left: 4px solid #667eea;
-  padding-left: 1rem;
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-lg;
+  color: $color-text-primary;
+  border-left: 4px solid $color-primary;
+  padding-left: $spacing-md;
 }
 
 .markdown-content :deep(h2) {
-  font-size: 1.8rem;
-  font-weight: 600;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  color: #2d3748;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-semibold;
+  margin-top: $spacing-xl;
+  margin-bottom: $spacing-md;
+  color: $color-text-primary;
 }
 
 .markdown-content :deep(h3) {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
-  color: #2d3748;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  margin-top: $spacing-lg;
+  margin-bottom: $spacing-sm;
+  color: $color-text-primary;
 }
 
 .markdown-content :deep(h4) {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-  color: #2d3748;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-top: $spacing-md;
+  margin-bottom: $spacing-sm;
+  color: $color-text-primary;
 }
 
 .markdown-content :deep(p) {
-  margin-bottom: 1rem;
-  line-height: 1.7;
+  margin-bottom: $spacing-md;
+  line-height: $line-height-relaxed;
 }
 
 .markdown-content :deep(ul),
 .markdown-content :deep(ol) {
-  margin-bottom: 1.5rem;
-  padding-left: 1.5rem;
+  margin-bottom: $spacing-lg;
+  padding-left: $spacing-lg;
 }
 
 .markdown-content :deep(li) {
-  margin-bottom: 0.5rem;
-  line-height: 1.6;
+  margin-bottom: $spacing-sm;
+  line-height: $line-height-normal;
 }
 
 .markdown-content :deep(a) {
-  color: #667eea;
+  color: $color-primary;
   text-decoration: none;
-  font-weight: 500;
-  transition: all 0.3s ease;
+  font-weight: $font-weight-medium;
+  transition: all $transition-base;
 }
 
 .markdown-content :deep(a:hover) {
@@ -97,25 +99,25 @@ onMounted(() => {
 }
 
 .markdown-content :deep(code) {
-  background-color: #f7fafc;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  font-family: 'Courier New', monospace;
-  font-size: 0.9em;
-  color: #e53e3e;
+  background-color: $color-bg-secondary;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+  color: $color-error;
 }
 
 .markdown-content :deep(strong) {
-  font-weight: 600;
-  color: #2d3748;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
 }
 
 .markdown-content :deep(blockquote) {
-  border-left: 4px solid #667eea;
-  padding-left: 1rem;
+  border-left: 4px solid $color-primary;
+  padding-left: $spacing-md;
   margin-left: 0;
   font-style: italic;
-  color: #4a5568;
+  color: $color-text-secondary;
 }
 
 .markdown-content :deep(a[href*="survivesjtu.gitbook.io"]),
@@ -128,16 +130,16 @@ onMounted(() => {
 .markdown-content :deep(a[href*="immersivetranslate"]),
 .markdown-content :deep(a[href*="languagereactor"]) {
   display: inline-block;
-  background: linear-gradient(135deg, #4872bb 0%, #38a169 100%);
+  background: $gradient-primary;
   color: white !important;
   text-decoration: none !important;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(72, 187, 120, 0.3);
-  margin: 0 3px;
+  font-weight: $font-weight-semibold;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  transition: all $transition-base;
+  box-shadow: $shadow-md;
+  margin: 0 $spacing-xs;
 }
 
 .markdown-content :deep(a[href*="survivesjtu.gitbook.io"]:hover),
@@ -150,7 +152,7 @@ onMounted(() => {
 .markdown-content :deep(a[href*="immersivetranslate"]:hover),
 .markdown-content :deep(a[href*="languagereactor"]:hover) {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+  box-shadow: $shadow-lg;
   text-decoration: none !important;
 }
 </style>

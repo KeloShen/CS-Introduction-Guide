@@ -218,9 +218,11 @@ const getCourseContent = (courseId: number) => {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+@import '@/styles/variables';
+
 .hero-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: $gradient-primary;
   padding-top: 64px;
 }
 </style>

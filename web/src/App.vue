@@ -12,10 +12,12 @@
 // App 根组件，使用 router-view 显示路由页面，添加过渡动画
 </script>
 
-<style>
+<style lang="scss">
+@import '@/styles/variables';
+
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity $transition-base;
 }
 
 .fade-enter-from,
